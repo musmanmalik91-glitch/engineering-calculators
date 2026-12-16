@@ -23,7 +23,9 @@ export function CopperWeightCalculator() {
   const [iecSize, setIecSize] = useState("4");
   const [material, setMaterial] = useState<ConductorWeightMaterial>("copper");
   const [numCores, setNumCores] = useState(1);
-  const [length, setLength] = useState(50);
+  // 50 ft (imperial) / 15 m (metric) - a sensible run length for either
+  // unit system, not an unconverted raw number shared across units.
+  const [length, setLength] = useState(() => (unitSystem === "imperial" ? 50 : 15));
 
   const size = standard === "NEC" ? necSize : iecSize;
   const lengthUnit = unitSystem === "metric" ? "m" : "ft";

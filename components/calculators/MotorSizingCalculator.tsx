@@ -50,7 +50,9 @@ export function MotorSizingCalculator() {
   const [material, setMaterial] = useState<ConductorMaterial>("copper");
   const [tempRating, setTempRating] = useState<TempRating>(75);
   const [insulation, setInsulation] = useState<keyof typeof iecAmbientTempCorrection>("pvc");
-  const [length, setLength] = useState(50);
+  // 50 ft (imperial) / 15 m (metric) - a sensible conductor length for
+  // either unit system, not an unconverted raw number shared across units.
+  const [length, setLength] = useState(() => (unitSystem === "imperial" ? 50 : 15));
 
   const lengthUnit = unitSystem === "metric" ? "m" : "ft";
 

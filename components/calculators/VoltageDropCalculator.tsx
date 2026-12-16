@@ -17,7 +17,9 @@ export function VoltageDropCalculator() {
   const [necSize, setNecSize] = useState("10");
   const [iecSize, setIecSize] = useState(4);
   const [material, setMaterial] = useState<ConductorMaterial>("copper");
-  const [length, setLength] = useState(100);
+  // 100 ft (NEC) / 30 m (IEC) - a sensible one-way run length for either
+  // standard, not an unconverted raw number shared across units.
+  const [length, setLength] = useState(() => (standard === "NEC" ? 100 : 30));
   const [current, setCurrent] = useState(20);
   const [voltage, setVoltage] = useState(120);
   const [phase, setPhase] = useState<Phase>("single");

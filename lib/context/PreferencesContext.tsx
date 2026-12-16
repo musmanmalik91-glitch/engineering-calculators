@@ -13,8 +13,8 @@ import {
 export type UnitSystem = "metric" | "imperial";
 export type Standard = "NEC" | "IEC";
 
-const UNIT_SYSTEM_KEY = "calc-site:unit-system";
-const STANDARD_KEY = "calc-site:standard";
+export const UNIT_SYSTEM_KEY = "calc-site:unit-system";
+export const STANDARD_KEY = "calc-site:standard";
 
 interface PreferencesContextValue {
   unitSystem: UnitSystem;
@@ -29,7 +29,7 @@ const PreferencesContext = createContext<PreferencesContextValue | undefined>(
   undefined
 );
 
-function readStorage<T extends string>(key: string, fallback: T): T {
+export function readStorage<T extends string>(key: string, fallback: T): T {
   if (typeof window === "undefined") return fallback;
   try {
     const value = window.localStorage.getItem(key);
@@ -39,16 +39,22 @@ function readStorage<T extends string>(key: string, fallback: T): T {
   }
 }
 
+// Fixed default for all visitors, regardless of locale/region: Metric + IEC.
+// There is no locale/region detection here or anywhere else in the app - this
+// was previously just hardcoded to "imperial"/"NEC" by default.
+export const DEFAULT_UNIT_SYSTEM: UnitSystem = "metric";
+export const DEFAULT_STANDARD: Standard = "IEC";
+
 export function PreferencesProvider({ children }: { children: ReactNode }) {
-  const [unitSystem, setUnitSystemState] = useState<UnitSystem>("imperial");
-  const [standard, setStandardState] = useState<Standard>("NEC");
+  const [unitSystem, setUnitSystemState] = useState<UnitSystem>(DEFAULT_UNIT_SYSTEM);
+  const [standard, setStandardState] = useState<Standard>(DEFAULT_STANDARD);
 
   // Reads persisted preferences after mount so the server-rendered markup
   // (which has no access to localStorage) matches the client's first paint.
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
-    setUnitSystemState(readStorage<UnitSystem>(UNIT_SYSTEM_KEY, "imperial"));
-    setStandardState(readStorage<Standard>(STANDARD_KEY, "NEC"));
+    setUnitSystemState(readStorage<UnitSystem>(UNIT_SYSTEM_KEY, DEFAULT_UNIT_SYSTEM));
+    setStandardState(readStorage<Standard>(STANDARD_KEY, DEFAULT_STANDARD));
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 

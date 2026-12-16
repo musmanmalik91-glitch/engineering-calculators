@@ -37,7 +37,9 @@ export function WireSizingAmpacityCalculator() {
   const [insulation, setInsulation] = useState<keyof typeof iecAmbientTempCorrection>("pvc");
   const [current, setCurrent] = useState(20);
   const [voltage, setVoltage] = useState(120);
-  const [length, setLength] = useState(50);
+  // 50 ft (imperial) / 15 m (metric) - a sensible one-way run length for
+  // either unit system, not an unconverted raw number shared across units.
+  const [length, setLength] = useState(() => (unitSystem === "imperial" ? 50 : 15));
   const [phase, setPhase] = useState<Phase>("single");
   const [installationMethodNec, setInstallationMethodNec] =
     useState<NecInstallationMethod>("conduit");
